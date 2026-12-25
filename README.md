@@ -1,14 +1,23 @@
 # MineCubes 🧊
 
-[![Minecraft Versions](https://img.shields.io/badge/Minecraft-1.17%20--%201.21.x%20--%2026.2-blue?logo=minecraft)](https://papermc.io)
-[![Paper / Folia](https://img.shields.io/badge/Platform-Paper%20%7C%20Folia%20%7C%20Spigot-brightgreen)](https://papermc.io)
-[![Java](https://img.shields.io/badge/Java-21%2B-orange?logo=openjdk)](https://openjdk.org)
-[![Version](https://img.shields.io/badge/Version-2.1.0-blueviolet)](https://github.com/realmmk1386/MineCubes/releases)
+[![Minecraft Versions](https://img.shields.io/badge/Minecraft-1.16.5%20--%2026.4-blue?logo=minecraft)](https://papermc.io)
+[![Paper / Purpur](https://img.shields.io/badge/Platform-Paper%20%7C%20Purpur%20%7C%20Spigot-brightgreen)](https://papermc.io)
+[![Java](https://img.shields.io/badge/Bytecode-Java%208-orange?logo=openjdk)](https://openjdk.org)
+[![Version](https://img.shields.io/badge/Version-2.2.0-blueviolet)](https://github.com/realmmk1386/MineCubes/releases)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?logo=discord&logoColor=white)](https://discord.gg/NxvQkMjDnR)
 [![Donate](https://img.shields.io/badge/Donate-NOWPayments-yellow)](https://nowpayments.io/donation/mmk1386)
 
-**MineCubes** is a modern, high-performance Minecraft 3D cube generator plugin designed for **Minecraft 1.17 through 1.21.x (1.21.0, 1.21.1, 1.21.2, 1.21.3, 1.21.4)** and modern server engines like **Paper, DivineMC, Leaf, and Folia 26.2**.
+**MineCubes** targets Minecraft Java Edition **1.16.5 through 26.4** on Spigot and Paper-based servers.
+
+## Installation and compatibility
+
+1. Stop the server and back up `plugins/MineCubes/`. Replace the previous JAR with [MineCubes 2.2.0](https://github.com/realmmk1386/MineCubes/releases/tag/v2.2.0).
+2. Start the server with the Java version required by your server build. Run `/minecubes template list` as an admin. Blocks unavailable on your server are skipped and retained in the template file.
+
+The same JAR passed server tests on Purpur 1.16.5 build 1171 (Java 8), 1.21.1 build 2329 (Java 21) and 26.4 build 2667 (Java 26). Tests covered template creation and reload, tagged items, spawning, regeneration, AutoMine, smelting, full storage and removal. Player GUI interactions and Folia region scheduling remain unverified.
+
+Build with JDK 21 and Maven 3.9 using `mvn clean verify`. The output is `target/MineCubes-2.2.0.jar`.
 
 It allows server administrators and players to create, customize, place, and automate 3D cube generators with weighted block drop chances, virtual Double Chest storage, AutoMine automation, and integrated Auto Smelt.
 
@@ -135,7 +144,7 @@ Join our official Discord community for support, updates, and feature requests:
 
 ## 💡 Origin & Credits
 
-The original concept of this plugin originated from [m0hammad6335/CubeGen](https://github.com/m0hammad6335/CubeGen). It has been completely rebuilt, modernized for modern Minecraft and Folia engines, and expanded by **mmk1386** with interactive GUI tools, AutoMine, Auto Smelt, virtual 54-slot storage, smart placement mechanics, and ladder climbing.
+The original concept of this plugin originated from [m0hammad6335/CubeGen](https://github.com/m0hammad6335/CubeGen). It has been completely rebuilt, and expanded by **mmk1386** with interactive GUI tools, AutoMine, Auto Smelt, virtual 54-slot storage, smart placement mechanics, and ladder climbing.
 
 ---
 

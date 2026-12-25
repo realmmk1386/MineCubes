@@ -389,6 +389,13 @@ public class CubeGenCommand implements CommandExecutor, TabCompleter {
             return filter(list, args[0]);
         }
 
+        if (args.length > 1 && !sender.hasPermission("cubegen.admin")) {
+            if (args[0].equalsIgnoreCase("template") || args[0].equalsIgnoreCase("tpl")
+                    || (args[0].equalsIgnoreCase("give") && !sender.hasPermission("cubegen.give"))) {
+                return Collections.emptyList();
+            }
+        }
+
         if (args.length == 2 && args[0].equalsIgnoreCase("give")) {
             List<String> players = new ArrayList<>();
             for (Player p : Bukkit.getOnlinePlayers()) players.add(p.getName());

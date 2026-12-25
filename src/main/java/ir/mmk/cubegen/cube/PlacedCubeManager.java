@@ -175,7 +175,7 @@ public class PlacedCubeManager {
         int frameExtent = "protect".equalsIgnoreCase(template.getType()) ? (offset + 1) : offset;
 
         // Check world bounds
-        if (center.getBlockY() - frameExtent < world.getMinHeight() || center.getBlockY() + frameExtent > world.getMaxHeight()) {
+        if (center.getBlockY() - frameExtent < world.getMinHeight() || center.getBlockY() + frameExtent >= world.getMaxHeight()) {
             MessageUtil.sendMessage(player, "&cCannot place MineCube: height is out of world bounds!");
             return false;
         }

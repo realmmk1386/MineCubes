@@ -27,8 +27,6 @@ public class CubeGen extends JavaPlugin {
     @Override
     public void onLoad() {
         plugin = this;
-        // Register commands early for Paper Lifecycle
-        ir.mmk.cubegen.commands.CommandManager.register(this);
     }
 
     @Override
@@ -56,10 +54,11 @@ public class CubeGen extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new CubeManageGui(), this);
         getServer().getPluginManager().registerEvents(new ir.mmk.cubegen.gui.CubeStorageGui(), this);
 
-        // 5. Register commands (if not already registered during onLoad)
-        ir.mmk.cubegen.commands.CommandManager.register(this);
-
-        MessageUtil.sendMessage(getServer().getConsoleSender(), "&8[&b&lMine&e&lCubes&8] &aPlugin v2.1.0 enabled successfully! (Paper / Folia / Spigot 26.2)");
+        PluginCommand command = getCommand("minecubes");
+        if (command == null) throw new IllegalStateException("Missing minecubes command in plugin.yml");
+        CubeGenCommand handler = new CubeGenCommand(this);
+        command.setExecutor(handler);
+        command.setTabCompleter(handler);
     }
 
     @Override

@@ -1,3 +1,11 @@
+# MineCubes 2.2.0
+
+- One JAR for Minecraft 1.16.5 through 26.4 with shared Bukkit commands and version-aware particles.
+- Keep newer materials in templates when saving on older servers.
+- Fix AutoMine duplicating drops when storage fills and reject placements at the exclusive world height limit.
+- Tested on Purpur 1.16.5 (1171), 1.21.1 (2329) and 26.4 (2667). Player GUI interactions and Folia remain unverified.
+- Back up plugins/MineCubes before upgrading. Replace the old JAR and restart.
+
 # CubeGen v1.0 - Official Release
 
 **Release Date:** 2025-08-27

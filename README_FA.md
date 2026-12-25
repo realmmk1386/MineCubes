@@ -1,15 +1,25 @@
 # ماین‌کیوبز (MineCubes) 🧊
 
-[![نسخه‌های ماینکرفت](https://img.shields.io/badge/Minecraft-1.17%20--%201.21.x%20--%2026.2-blue?logo=minecraft)](https://papermc.io)
-[![پلتفرم‌ها](https://img.shields.io/badge/Platform-Paper%20%7C%20Folia%20%7C%20Spigot-brightgreen)](https://papermc.io)
-[![جاوا](https://img.shields.io/badge/Java-21%2B-orange?logo=openjdk)](https://openjdk.org)
-[![نسخه](https://img.shields.io/badge/Version-2.1.0-blueviolet)](https://github.com/realmmk1386/MineCubes/releases)
+[![نسخه‌های ماینکرفت](https://img.shields.io/badge/Minecraft-1.16.5%20--%2026.4-blue?logo=minecraft)](https://papermc.io)
+[![پلتفرم‌ها](https://img.shields.io/badge/Platform-Paper%20%7C%20Purpur%20%7C%20Spigot-brightgreen)](https://papermc.io)
+[![جاوا](https://img.shields.io/badge/Bytecode-Java%208-orange?logo=openjdk)](https://openjdk.org)
+[![نسخه](https://img.shields.io/badge/Version-2.2.0-blueviolet)](https://github.com/realmmk1386/MineCubes/releases)
 [![لایسنس](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 [![دیسکورد](https://img.shields.io/badge/Discord-عضویت%20در%20دیسکورد-5865F2?logo=discord&logoColor=white)](https://discord.gg/NxvQkMjDnR)
 [![حمایت مالی دانوفا](https://img.shields.io/badge/حمایت-Donofa-red)](https://donofa.ir/mmk1386)
 [![حمایت ارزی کریپتو](https://img.shields.io/badge/حمایت%20ارزی-NOWPayments-yellow)](https://nowpayments.io/donation/mmk1386)
 
-**ماین‌کیوبز (MineCubes)** یک پلاگین حرفه‌ای و مدرن برای ساخت، مدیریت و اتوماسیون ژنراتورهای مکعبی سه‌بعدی در ماینکرفت است. این پلاگین سازگاری کامل با تمامی نسخه‌های ماینکرفت از **1.17 تا 1.21.x (شامل 1.21.0، 1.21.1، 1.21.2، 1.21.3، 1.21.4)** و سرورهای مدرن **Paper، DivineMC، Leaf و Folia 26.2** دارد.
+**ماین‌کیوبز (MineCubes)** برای ساخت و مدیریت ژنراتورهای مکعبی در ماینکرفت جاوا **از 1.16.5 تا 26.4** روی Spigot و سرورهای مبتنی بر Paper طراحی شده است.
+
+## نصب و سازگاری
+
+۱. سرور را خاموش کنید و از پوشهٔ `plugins/MineCubes/` نسخهٔ پشتیبان بگیرید. فایل قبلی را با [نسخهٔ 2.2.0](https://github.com/realmmk1386/MineCubes/releases/tag/v2.2.0) جایگزین کنید.
+
+۲. سرور را با نسخهٔ جاوای مناسب همان سرور اجرا کنید و با دسترسی ادمین دستور `/minecubes template list` را بزنید. بلاک‌هایی که در نسخهٔ سرور وجود ندارند، هنگام تولید نادیده گرفته می‌شوند و در فایل قالب باقی می‌مانند.
+
+یک فایل JAR روی سه سرور Purpur آزمایش شد. نسخهٔ 1.16.5 بیلد 1171 با Java 8، نسخهٔ 1.21.1 بیلد 2329 با Java 21 و نسخهٔ 26.4 بیلد 2667 با Java 26. ساخت و بارگذاری مجدد قالب، شناسهٔ آیتم، ساخت و بازسازی مکعب، استخراج و ذوب خودکار، پر شدن انبار و جمع کردن مکعب موفق بودند. تعامل بازیکن با منوها و زمان‌بندی منطقه‌ای Folia بررسی نشده‌اند.
+
+برای ساخت با JDK 21 و Maven 3.9 دستور `mvn clean verify` را اجرا کنید. فایل خروجی در `target/MineCubes-2.2.0.jar` قرار می‌گیرد.
 
 ---
 
@@ -104,7 +114,7 @@
 
 ## 💡 ایده اولیه و تقدیر
 
-ایده و هسته اولیه این پلاگین از ریپازیتوری [m0hammad6335/CubeGen](https://github.com/m0hammad6335/CubeGen) الهام گرفته شده است. این پروژه توسط **mmk1386** به طور کامل از نو مهندسی شده، با پلتفرم‌های مدرن 1.21 و Folia 26.2 سازگار گشته و با اضافه شدن سیستم‌های GUI، اتوماین، ذوب خودکار، استوریج مجازی، نردبان گوشه‌ای و سیستم جای‌گذاری هوشمند به سطحی حرفه‌ای توسعه یافته است.
+ایده و هسته اولیه این پلاگین از ریپازیتوری [m0hammad6335/CubeGen](https://github.com/m0hammad6335/CubeGen) الهام گرفته شده است. این پروژه توسط **mmk1386** به طور کامل از نو مهندسی شده، با اضافه شدن سیستم‌های GUI، اتوماین، ذوب خودکار، استوریج مجازی، نردبان گوشه‌ای و سیستم جای‌گذاری هوشمند به سطحی حرفه‌ای توسعه یافته است.
 
 ---
 

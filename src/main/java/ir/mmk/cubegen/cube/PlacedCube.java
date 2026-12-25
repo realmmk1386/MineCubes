@@ -19,6 +19,17 @@ import org.bukkit.inventory.ItemStack;
 import java.util.*;
 
 public class PlacedCube {
+    private static final Particle HAPPY = particle("HAPPY_VILLAGER", "VILLAGER_HAPPY");
+    private static final Particle BLOCK_PARTICLE = particle("BLOCK", "BLOCK_CRACK");
+
+    private static Particle particle(String current, String legacy) {
+        try {
+            return Particle.valueOf(current);
+        } catch (IllegalArgumentException missing) {
+            return Particle.valueOf(legacy);
+        }
+    }
+
 
     private final UUID id;
     private final UUID ownerUUID;
@@ -242,7 +253,7 @@ public class PlacedCube {
         if (regeneratedCount > 0) {
             Location center = new Location(world, centerX, centerY, centerZ);
             try {
-                world.spawnParticle(Particle.HAPPY_VILLAGER, center.clone().add(0.5, 0.5, 0.5), 10, 0.5, 0.5, 0.5);
+                world.spawnParticle(HAPPY, center.clone().add(0.5, 0.5, 0.5), 10, 0.5, 0.5, 0.5);
             } catch (Throwable ignored) {}
         }
     }
@@ -443,30 +454,35 @@ public class PlacedCube {
                     drops = Collections.singletonList(new ItemStack(block.getType()));
                 }
 
-                boolean added = true;
+                Inventory storage = getStorageInventory();
+                ItemStack[] before = storage.getContents();
+                for (int i = 0; i < before.length; i++) {
+                    if (before[i] != null) before[i] = before[i].clone();
+                }
                 for (ItemStack drop : drops) {
                     if (autoSmeltEnabled && autoMineEnabled) {
                         drop = ItemUtil.getSmeltedResult(drop);
                     }
                     if (!addItemToStorage(drop)) {
-                        added = false;
-                        break;
+                        // addItem may have inserted a partial stack. Keep the block intact.
+                        storage.setContents(before);
+                        handleStorageFull(plugin);
+                        return;
                     }
-                }
-
-                if (!added || isStorageFull()) {
-                    handleStorageFull(plugin);
-                    return;
                 }
 
                 // Mine effect
                 try {
                     world.playSound(loc, Sound.BLOCK_STONE_BREAK, 0.7f, 1.0f);
-                    world.spawnParticle(Particle.BLOCK, loc.clone().add(0.5, 0.5, 0.5), 6, 0.2, 0.2, 0.2, block.getBlockData());
+                    world.spawnParticle(BLOCK_PARTICLE, loc.clone().add(0.5, 0.5, 0.5), 6, 0.2, 0.2, 0.2, block.getBlockData());
                 } catch (Throwable ignored) {}
 
                 block.setType(Material.AIR);
-                plugin.getPlacedCubeManager().save();
+                if (isStorageFull()) {
+                    handleStorageFull(plugin);
+                } else {
+                    plugin.getPlacedCubeManager().save();
+                }
                 return; // Mine 1 block per cycle
             }
         }

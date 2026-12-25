@@ -13,6 +13,8 @@ import java.util.logging.Level;
 
 public class TemplateManager {
 
+    // Retain newer materials when an older server saves the template.
+    private final Map<String, Map<String, Object>> unavailable = new HashMap<>();
     private final CubeGen plugin;
     private final File templateFile;
     private YamlConfiguration templateConfig;
@@ -26,8 +28,9 @@ public class TemplateManager {
 
     public void load() {
         templates.clear();
+        unavailable.clear();
         if (!templateFile.exists()) {
-            createDefaultConfigFile();
+            plugin.saveResource("cubegens.yml", false);
         }
 
         templateConfig = YamlConfiguration.loadConfiguration(templateFile);
@@ -56,6 +59,9 @@ public class TemplateManager {
                     if (mat != null && mat.isBlock()) {
                         double chance = blocksSec.getDouble(matKey, 100.0);
                         template.setBlockChance(mat, chance);
+                    } else if (mat == null) {
+                        unavailable.computeIfAbsent(id, key -> new LinkedHashMap<>())
+                                .put(matKey, blocksSec.get(matKey));
                     }
                 }
             }
@@ -88,6 +94,7 @@ public class TemplateManager {
             sec.set("regen", template.getRegenInterval());
 
             ConfigurationSection blocksSec = sec.createSection("blocks");
+            unavailable.getOrDefault(template.getId(), Collections.emptyMap()).forEach(blocksSec::set);
             for (Map.Entry<Material, Double> entry : template.getBlockChances().entrySet()) {
                 blocksSec.set(entry.getKey().name(), entry.getValue());
             }
@@ -133,44 +140,13 @@ public class TemplateManager {
 
     public boolean deleteTemplate(String id) {
         String key = id.toLowerCase(Locale.ROOT);
-        if (templates.remove(key) != null) {
+        CubeTemplate removed = templates.remove(key);
+        if (removed != null) {
+            unavailable.remove(removed.getId());
             save();
             return true;
         }
         return false;
     }
 
-    private void createDefaultConfigFile() {
-        try {
-            if (!plugin.getDataFolder().exists()) {
-                plugin.getDataFolder().mkdirs();
-            }
-
-            YamlConfiguration config = new YamlConfiguration();
-
-            // Default template
-            config.set("templates.default.name", "Default MineCube");
-            config.set("templates.default.size", 5);
-            config.set("templates.default.type", "protect");
-            config.set("templates.default.regen", 10);
-            config.set("templates.default.blocks.STONE", 70.0);
-            config.set("templates.default.blocks.COBBLESTONE", 20.0);
-            config.set("templates.default.blocks.COAL_ORE", 7.0);
-            config.set("templates.default.blocks.IRON_ORE", 3.0);
-
-            // Diamond template
-            config.set("templates.diamond.name", "Diamond MineCube");
-            config.set("templates.diamond.size", 5);
-            config.set("templates.diamond.type", "protect");
-            config.set("templates.diamond.regen", 8);
-            config.set("templates.diamond.blocks.STONE", 50.0);
-            config.set("templates.diamond.blocks.DEEPSLATE", 30.0);
-            config.set("templates.diamond.blocks.DIAMOND_ORE", 15.0);
-            config.set("templates.diamond.blocks.DEEPSLATE_DIAMOND_ORE", 5.0);
-
-            config.save(templateFile);
-        } catch (IOException e) {
-            plugin.getLogger().log(Level.SEVERE, "Could not create default cubegens.yml!", e);
-        }
-    }
 }

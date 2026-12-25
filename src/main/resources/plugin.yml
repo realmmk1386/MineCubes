@@ -1,7 +1,8 @@
 name: MineCubes
 main: ir.mmk.cubegen.CubeGen
-version: 2.1.0
-api-version: '1.20'
+version: ${project.version}
+api-version: '1.16'
+folia-supported: true
 author: mmk1386
 description: Advanced Cube Generator plugin with customizable templates, GUI block editor, auto-regen, automine, auto-smelt, virtual storage and item linking.
 
@@ -13,7 +14,6 @@ commands:
       - mc
       - cubegen
       - cg
-      - cubeGen
     permission: minecubes.use
 
 permissions:
@@ -39,34 +39,50 @@ permissions:
       cubegen.autosmelt: true
 
   minecubes.use:
+    children:
+      cubegen.use: true
     description: Allows using basic MineCubes commands
     default: true
 
   minecubes.place:
+    children:
+      cubegen.place: true
     description: Allows placing a MineCubes generator
     default: true
 
   minecubes.unplace:
+    children:
+      cubegen.unplace: true
     description: Allows picking up your MineCubes generator
     default: true
 
   minecubes.storage:
+    children:
+      cubegen.storage: true
     description: Allows accessing MineCubes virtual Storage and toggling Storage Mode
     default: op
 
   minecubes.automine:
+    children:
+      cubegen.automine: true
     description: Allows using and toggling the AutoMine automation feature
     default: op
 
   minecubes.autosmelt:
+    children:
+      cubegen.autosmelt: true
     description: Allows using the Auto Smelt feature during AutoMine
     default: op
 
   minecubes.admin:
+    children:
+      cubegen.admin: true
     description: Administrative permission to edit templates, reload plugin, and manage all cubes
     default: op
 
   minecubes.give:
+    children:
+      cubegen.give: true
     description: Allows giving MineCubes items to players
     default: op
 

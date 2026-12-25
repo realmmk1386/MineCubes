@@ -33,7 +33,7 @@ public class MessageUtil {
         }
 
         Matcher matcher = HEX_PATTERN.matcher(message);
-        StringBuilder buffer = new StringBuilder(message.length() + 32);
+        StringBuffer buffer = new StringBuffer(message.length() + 32);
         while (matcher.find()) {
             String hex = matcher.group(1);
             StringBuilder replacement = new StringBuilder("§x");

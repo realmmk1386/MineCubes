@@ -19,17 +19,12 @@ public class ItemUtil {
     public static String getViewTitle(org.bukkit.inventory.InventoryView view) {
         if (view == null) return "";
         try {
-            java.lang.reflect.Method m = view.getClass().getMethod("getTitle");
-            return (String) m.invoke(view);
-        } catch (Throwable t) {
-            try {
-                return view.getTitle();
-            } catch (Throwable ignored) {
-                return "";
-            }
+            // InventoryView changed from a class to an interface in 1.21.
+            return (String) org.bukkit.inventory.InventoryView.class.getMethod("getTitle").invoke(view);
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException("Cannot read inventory title", e);
         }
     }
-
 
     private static NamespacedKey templateKey;
     private static NamespacedKey legacyTemplateKey;
@@ -134,9 +129,6 @@ public class ItemUtil {
 
     public static boolean isReplaceable(Material mat) {
         if (mat == null || mat.isAir()) return true;
-        if (mat == Material.GRASS_BLOCK || mat == Material.SNOW_BLOCK || mat == Material.MOSS_BLOCK) {
-            return false;
-        }
         String name = mat.name();
         if (name.endsWith("_BLOCK")) return false;
 
