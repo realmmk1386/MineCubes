@@ -3,7 +3,7 @@
 [![Minecraft Versions](https://img.shields.io/badge/Minecraft-1.16.5%20--%2026.4-blue?logo=minecraft)](https://papermc.io)
 [![Paper / Purpur](https://img.shields.io/badge/Platform-Paper%20%7C%20Purpur%20%7C%20Spigot-brightgreen)](https://papermc.io)
 [![Java](https://img.shields.io/badge/Bytecode-Java%208-orange?logo=openjdk)](https://openjdk.org)
-[![Version](https://img.shields.io/badge/Version-2.2.0-blueviolet)](https://github.com/realmmk1386/MineCubes/releases)
+[![Version](https://img.shields.io/badge/Version-2.2.1-blueviolet)](https://github.com/realmmk1386/MineCubes/releases)
 [![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?logo=discord&logoColor=white)](https://discord.gg/NxvQkMjDnR)
 [![Donate](https://img.shields.io/badge/Donate-NOWPayments-yellow)](https://nowpayments.io/donation/mmk1386)
@@ -12,12 +12,26 @@
 
 ## Installation and compatibility
 
-1. Stop the server and back up `plugins/MineCubes/`. Replace the previous JAR with [MineCubes 2.2.0](https://github.com/realmmk1386/MineCubes/releases/tag/v2.2.0).
-2. Start the server with the Java version required by your server build. Run `/minecubes template list` as an admin. Blocks unavailable on your server are skipped and retained in the template file.
+1. Stop the server and back up `plugins/MineCubes/`. Replace the previous JAR with [MineCubes 2.2.1](https://github.com/realmmk1386/MineCubes/releases/tag/v2.2.1).
+2. Start the server with the Java version required by your server build. Run `/minecubes template list` as an admin. Custom template blocks unavailable on your server are skipped and retained in the template file.
 
-The same JAR passed server tests on Purpur 1.16.5 build 1171 (Java 8), 1.21.1 build 2329 (Java 21) and 26.4 build 2667 (Java 26). Tests covered template creation and reload, tagged items, spawning, regeneration, AutoMine, smelting, full storage and removal. Player GUI interactions and Folia region scheduling remain unverified.
+On **1.16.5**, the stock diamond template uses 80% stone and 20% diamond ore. On **1.17+**, fresh installs use the four materials shown below. The plugin migrates the original four weights on 1.16.5 and preserves custom weights.
 
-Build with JDK 21 and Maven 3.9 using `mvn clean verify`. The output is `target/MineCubes-2.2.0.jar`.
+The same JAR passed these Purpur server tests. Other patches in the target range were not tested individually.
+
+| Minecraft | Purpur build | Java |
+|---|---|---|
+| 1.16.5 | 1171 | 8 |
+| 1.17.1 | 1428 | 17 |
+| 1.18.2 | 1632 | 17 |
+| 1.19.4 | 1985 | 17 |
+| 1.20.4 / 1.20.6 | 2176 / 2233 | 17 / 21 |
+| 1.21.1 / 1.21.11 | 2329 / 2568 | 21 |
+| 26.1.2 / 26.2 / 26.3 / 26.4 | 2592 / 2633 / 2662 / 2667 | 25 |
+
+Tests covered template creation and reload, tagged items, spawning, regeneration, AutoMine, smelting, full storage and removal. Player GUI interactions and Folia region scheduling remain unverified.
+
+Build with JDK 21 and Maven 3.9 using `mvn clean verify`. The output is `target/MineCubes-2.2.1.jar`.
 
 It allows server administrators and players to create, customize, place, and automate 3D cube generators with weighted block drop chances, virtual Double Chest storage, AutoMine automation, and integrated Auto Smelt.
 
@@ -121,6 +135,7 @@ templates:
       COAL_ORE: 7.0
       IRON_ORE: 3.0
 
+  # Default for 1.17 and later
   diamond:
     name: "Diamond MineCube"
     size: 5

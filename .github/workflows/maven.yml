@@ -28,7 +28,7 @@ jobs:
 
   release:
     needs: verify
-    if: github.event_name == 'push' && github.event.head_commit.message == 'Release MineCubes v2.2.0'
+    if: github.event_name == 'push' && github.event.head_commit.message == 'Release MineCubes v2.2.1'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -42,4 +42,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           head -n 7 CHANGELOG.md > notes.md
-          gh release create v2.2.0 MineCubes-2.2.0.jar --target "$GITHUB_SHA" --title "MineCubes v2.2.0" --notes-file notes.md
+          gh release create v2.2.1 MineCubes-2.2.1.jar --target "$GITHUB_SHA" --title "MineCubes v2.2.1" --notes-file notes.md

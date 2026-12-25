@@ -12,8 +12,19 @@ import ir.mmk.cubegen.template.TemplateManager;
 import ir.mmk.cubegen.util.ItemUtil;
 import ir.mmk.cubegen.util.MessageUtil;
 import ir.mmk.cubegen.util.SchedulerAdapter;
-import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.Material;
+import org.bukkit.command.PluginCommand;
+
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+import java.util.stream.Collectors;
 
 public class CubeGen extends JavaPlugin {
 
@@ -38,7 +49,7 @@ public class CubeGen extends JavaPlugin {
         ItemUtil.init(this);
 
         // 2. Load configurations
-        saveDefaultConfig();
+        installServerDefaults();
         reloadConfig();
 
         // 3. Initialize managers
@@ -72,6 +83,28 @@ public class CubeGen extends JavaPlugin {
         }
 
         MessageUtil.sendMessage(getServer().getConsoleSender(), "&8[&b&lMine&e&lCubes&8] &cPlugin has been disabled.");
+    }
+
+    private void installServerDefaults() {
+        Path file = getDataFolder().toPath().resolve("config.yml");
+        try (BufferedReader reader = new BufferedReader(
+                new InputStreamReader(getResource("config.yml"), StandardCharsets.UTF_8))) {
+            List<String> lines = reader.lines().collect(Collectors.toList());
+            // Only filter new or untouched stock files. Keep comments and custom settings.
+            if (Files.exists(file) && !Files.readAllLines(file, StandardCharsets.UTF_8).equals(lines)) return;
+            int start = lines.indexOf("  blocks:");
+            if (start >= 0) {
+                lines.subList(start + 1, lines.size()).removeIf(line -> {
+                    if (!line.matches("    [A-Z0-9_]+: true")) return false;
+                    Material material = Material.getMaterial(line.substring(4, line.indexOf(':')));
+                    return material == null || !material.isBlock();
+                });
+            }
+            Files.createDirectories(file.getParent());
+            Files.write(file, lines, StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            throw new IllegalStateException("Cannot install config.yml", e);
+        }
     }
 
     public void reloadPlugin() {

@@ -1,3 +1,11 @@
+# MineCubes 2.2.1
+
+- On Minecraft 1.16.5, the stock diamond template now uses 80% stone and 20% diamond ore. Fresh installs on 1.17+ retain both deepslate variants.
+- Filter unavailable blocks from new and untouched default configurations. Preserve custom template weights.
+- Tested on Purpur 1.16.5, 1.17.1, 1.18.2, 1.19.4, 1.20.4, 1.20.6, 1.21.1, 1.21.11, 26.1.2, 26.2, 26.3 and 26.4.
+- Player GUI interactions and Folia remain unverified.
+- Back up plugins/MineCubes, replace the previous JAR and restart.
+
 # MineCubes 2.2.0
 
 - One JAR for Minecraft 1.16.5 through 26.4 with shared Bukkit commands and version-aware particles.

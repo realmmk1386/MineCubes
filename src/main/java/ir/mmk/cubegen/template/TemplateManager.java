@@ -34,6 +34,13 @@ public class TemplateManager {
         }
 
         templateConfig = YamlConfiguration.loadConfiguration(templateFile);
+        if (adaptDiamondDefaults(templateConfig)) {
+            try {
+                templateConfig.save(templateFile);
+            } catch (IOException e) {
+                plugin.getLogger().log(Level.WARNING, "Cannot save legacy diamond weights", e);
+            }
+        }
         ConfigurationSection templatesSection = templateConfig.getConfigurationSection("templates");
 
         if (templatesSection == null) {
@@ -76,6 +83,22 @@ public class TemplateManager {
         }
 
         plugin.getLogger().info("Loaded " + templates.size() + " MineCubes templates from cubegens.yml");
+    }
+
+    // Only migrate the original bundled weights. Preserve custom templates verbatim.
+    static boolean adaptDiamondDefaults(YamlConfiguration config) {
+        if (Material.getMaterial("DEEPSLATE") != null) return false;
+        ConfigurationSection blocks = config.getConfigurationSection("templates.diamond.blocks");
+        if (blocks == null || blocks.getKeys(false).size() != 4
+                || blocks.getDouble("STONE") != 50 || blocks.getDouble("DEEPSLATE") != 30
+                || blocks.getDouble("DIAMOND_ORE") != 15 || blocks.getDouble("DEEPSLATE_DIAMOND_ORE") != 5) {
+            return false;
+        }
+        blocks.set("STONE", 80.0);
+        blocks.set("DIAMOND_ORE", 20.0);
+        blocks.set("DEEPSLATE", null);
+        blocks.set("DEEPSLATE_DIAMOND_ORE", null);
+        return true;
     }
 
     public void save() {
