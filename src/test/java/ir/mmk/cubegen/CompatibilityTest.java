@@ -19,7 +19,9 @@ public class CompatibilityTest {
         PluginDescriptionFile file = new PluginDescriptionFile(getClass().getResourceAsStream("/plugin.yml"));
         assertEquals("1.16", file.getAPIVersion());
         assertEquals(CubeGen.class.getName(), file.getMain());
-        assertTrue(file.getCommands().containsKey("minecubes"));
+        assertEquals(java.util.Collections.singleton("minecubes"), file.getCommands().keySet());
+        assertEquals(java.util.Arrays.asList("minecube", "mcube", "cubegen", "cg"),
+                file.getCommands().get("minecubes").get("aliases"));
         assertFalse(file.getVersion().contains("$"));
         assertNull(getClass().getResource("/paper-plugin.yml"));
     }

@@ -13,7 +13,7 @@
 ## Installation and compatibility
 
 1. Stop the server and back up `plugins/MineCubes/`. Replace the previous JAR with [MineCubes 2.2.1](https://github.com/realmmk1386/MineCubes/releases/tag/v2.2.1).
-2. Start the server with the Java version required by your server build. Run `/minecubes template list` as an admin. Custom template blocks unavailable on your server are skipped and retained in the template file.
+2. Start the server with the Java version required by your server build. Run `/mcube template list` as an admin. Custom template blocks unavailable on your server are skipped and retained in the template file.
 
 On **1.16.5**, the stock diamond template uses 80% stone and 20% diamond ore. On **1.17+**, fresh installs use the four materials shown below. The plugin migrates the original four weights on 1.16.5 and preserves custom weights.
 
@@ -40,15 +40,15 @@ It allows server administrators and players to create, customize, place, and aut
 ## ✨ Features
 
 - 🎲 **Customizable Templates:** Define custom cube generator templates in `cubegens.yml` or via in-game commands with custom sizes ($3 \times 3$, $5 \times 5$, $7 \times 7$), regeneration intervals, and types (`protect` with a bedrock wireframe or `normal`).
-- 🖥️ **Interactive GUI Block Editor (`/mc template edit <name>`):**
+- 🖥️ **Interactive GUI Block Editor (`/mcube template edit <name>`):**
   - Intuitive 54-slot inventory editor.
   - Drag and drop any blocks you want to generate (fully supports all blocks including modern 1.21 Tuff & Copper variants).
   - Shift + Left Click on any block to set its spawn chance via chat.
   - Live total percentage display with real-time validation (prevents saving if sum exceeds $100\%$).
   - One-click **Auto-Balance** button that mathematically scales chances to equal exactly $100\%$.
 - 🔗 **Custom Item Linking:**
-  - Hold any custom item (with custom models, lore, glowing effects, or NBT tags) and run `/mc template linkitem <name>`.
-  - Deliver generators to players with `/mc give <player> <template> [amount]`.
+  - Hold any custom item (with custom models, lore, glowing effects, or NBT tags) and run `/mcube template linkitem <name>`.
+  - Deliver generators to players with `/mcube give <player> <template> [amount]`.
   - Placing the item in the world creates the generator; picking it up returns the exact linked item.
 - 🌱 **Smart Placement & Terrain Protection:**
   - Automatically detects solid ground beneath grass, tall flowers, ferns, or snow layers.
@@ -84,21 +84,21 @@ It allows server administrators and players to create, customize, place, and aut
 
 | Command | Permission | Description |
 |---|---|---|
-| `/mc` or `/minecube` | `minecubes.use` | Displays the help menu. |
-| `/mc list` | `minecubes.use` | Lists all your placed MineCubes and their coordinates. |
-| `/mc unplace [template/id]` | `minecubes.unplace` | Picks up your MineCube and returns the item. |
-| `/mc give <player> <template> [amount]` | `minecubes.give` | Gives a linked MineCube item to a player. |
-| `/mc template list` | `minecubes.admin` | Lists all created templates. |
-| `/mc template create <name> [size] [type] [regen]` | `minecubes.admin` | Creates a new template. |
-| `/mc template edit <name>` | `minecubes.admin` | Opens the GUI block and percentage editor. |
-| `/mc template linkitem <name>` | `minecubes.admin` | Links your held item to the template. |
-| `/mc template setsize <name> <size>` | `minecubes.admin` | Sets the template size (odd number $\ge 3$). |
-| `/mc template setregen <name> <seconds>` | `minecubes.admin` | Sets the regeneration interval in seconds. |
-| `/mc template settype <name> <normal\|protect>` | `minecubes.admin` | Sets the generator frame type. |
-| `/mc template remove <name>` | `minecubes.admin` | Removes an existing template. |
-| `/mc reload` | `minecubes.admin` | Reloads configurations and templates. |
+| `/mcube` or `/minecube` | `minecubes.use` | Displays the help menu. |
+| `/mcube list` | `minecubes.use` | Lists all your placed MineCubes and their coordinates. |
+| `/mcube unplace [template/id]` | `minecubes.unplace` | Picks up your MineCube and returns the item. |
+| `/mcube give <player> <template> [amount]` | `minecubes.give` | Gives a linked MineCube item to a player. |
+| `/mcube template list` | `minecubes.admin` | Lists all created templates. |
+| `/mcube template create <name> [size] [type] [regen]` | `minecubes.admin` | Creates a new template. |
+| `/mcube template edit <name>` | `minecubes.admin` | Opens the GUI block and percentage editor. |
+| `/mcube template linkitem <name>` | `minecubes.admin` | Links your held item to the template. |
+| `/mcube template setsize <name> <size>` | `minecubes.admin` | Sets the template size (odd number $\ge 3$). |
+| `/mcube template setregen <name> <seconds>` | `minecubes.admin` | Sets the regeneration interval in seconds. |
+| `/mcube template settype <name> <normal\|protect>` | `minecubes.admin` | Sets the generator frame type. |
+| `/mcube template remove <name>` | `minecubes.admin` | Removes an existing template. |
+| `/mcube reload` | `minecubes.admin` | Reloads configurations and templates. |
 
-*Aliases:* `/mc`, `/minecubes`, `/minecube`, `/cg`, `/cubegen`
+*Aliases:* `/mcube`, `/minecubes`, `/minecube`, `/cg`, `/cubegen`
 
 ---
 
@@ -107,7 +107,7 @@ It allows server administrators and players to create, customize, place, and aut
 | Permission | Default | Description |
 |---|---|---|
 | `minecubes.*` | `op` | Grants access to all MineCubes features. |
-| `minecubes.use` | `true` | Allows using basic commands (`/mc`, `/mc list`). |
+| `minecubes.use` | `true` | Allows using basic commands (`/mcube`, `/mcube list`). |
 | `minecubes.place` | `true` | Allows placing a MineCube item in the world. |
 | `minecubes.unplace` | `true` | Allows picking up your placed MineCube. |
 | `minecubes.storage` | `op` | Allows opening the virtual Storage and toggling Storage Mode. |

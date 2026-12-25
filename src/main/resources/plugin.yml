@@ -11,7 +11,7 @@ commands:
     description: Main MineCubes command
     aliases:
       - minecube
-      - mc
+      - mcube
       - cubegen
       - cg
     permission: minecubes.use
